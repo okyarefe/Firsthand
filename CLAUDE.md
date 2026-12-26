@@ -1,0 +1,66 @@
+# Firsthand
+
+You send a link, someone records their screen in the browser, and you get the video.
+Two kinds of people: the **owner** (logs in, creates links, watches videos) and the
+**guest** (opens a link and records, never logs in).
+
+## Stack
+
+npm workspaces monorepo, TypeScript everywhere.
+
+- `apps/web`: React, Vite, Tailwind
+- `apps/api`: NestJS, PostgreSQL, BullMQ + Redis. The worker runs as a separate process
+- `packages/shared`: types used by both
+- Videos in a private Cloudflare R2 bucket
+
+Some parts don't exist yet. Check the repo before you assume they do.
+
+## Folder structure
+
+Group code by feature, not by file type.
+
+- `apps/web/src/features/<feature>/`: components, hooks and API calls of one feature.
+  Features: `recorder`, `links`, `recordings`, `auth`
+- `apps/web/src/shared/`: only things used by two or more features
+- `apps/api/src/<feature>/`: one NestJS module per feature
+
+A feature doesn't import from inside another feature in `apps/web`. If two features
+need the same code, move it to `shared`. Don't create empty folders in advance.
+
+## Commands
+
+- `npm run dev`
+- `npm run lint`
+- `npm run build`
+
+Run lint and build before you say a task is done.
+
+## Rules that must never be broken
+
+- Video files never pass through our API. The browser uploads to and downloads from
+  R2 with presigned URLs
+- The R2 API key stays in `apps/api`. Never in `apps/web`, never in a `VITE_` variable
+- Before signing a URL: for a guest, check that the link is valid. For an owner, check
+  that the recording belongs to them
+- The server chooses the file name in R2, never the browser
+- Link codes are long and random. Store only their hash
+- Every background job must be safe to run twice
+- Never commit secrets. Add new variables to `.env.example`
+
+## How we work
+
+- One issue = one branch = one pull request
+- Commits: `feat:`, `fix:`, `chore:`, `test:`, `docs:`
+- Do only what the issue asks. Suggest extras, don't build them
+- Ask before adding a new dependency
+
+## Design
+
+Follow `DESIGN.md` for all UI.
+
+## Deliberately not built
+
+- AI features (they come in version 2)
+- Password login (Google only)
+- Video editing, comments, mobile screen recording
+- Kafka, microservices, Next.js
