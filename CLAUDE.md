@@ -8,7 +8,7 @@ Two kinds of people: the **owner** (logs in, creates links, watches videos) and 
 
 npm workspaces monorepo, TypeScript everywhere.
 
-- `apps/web`: React, Vite, Tailwind
+- `apps/web`: React, Vite, Tailwind, shadcn/ui
 - `apps/api`: NestJS, PostgreSQL, BullMQ + Redis. The worker runs as a separate process
 - `packages/shared`: types used by both
 - Videos in a private Cloudflare R2 bucket
@@ -57,6 +57,10 @@ Run lint and build before you say a task is done.
 ## Design
 
 Follow `DESIGN.md` for all UI.
+
+Use shadcn/ui components. They live in `apps/web/src/shared/ui/`. To add one, run
+`npx shadcn@latest add <name>` in `apps/web`, then check it against `DESIGN.md`. If it asks to
+overwrite `button.tsx`, say no, or our styling is lost.
 
 ## Deliberately not built
 
