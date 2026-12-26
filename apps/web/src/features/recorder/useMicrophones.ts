@@ -1,0 +1,30 @@
+import { useState } from 'react';
+
+export function useMicrophones() {
+  const [microphones, setMicrophones] = useState<MediaDeviceInfo[]>([]);
+  const [selectedId, setSelectedId] = useState('');
+  const [failed, setFailed] = useState(false);
+  async function load() {
+    try {
+      setFailed(false);
+      // Chrome only shows the names after the user allows the microphone.
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream.getTracks().forEach((track) => track.stop());
+
+      const devices = await navigator.mediaDevices.enumerateDevices();
+      const list = devices.filter(
+        (device) =>
+          device.kind === 'audioinput' && device.deviceId !== 'communications',
+      );
+      const first =
+        list.find((device) => device.deviceId === 'default') ?? list[0];
+
+      setMicrophones(list);
+      setSelectedId(first?.deviceId ?? '');
+    } catch {
+      setFailed(true);
+    }
+  }
+
+  return { microphones, selectedId, setSelectedId, load, failed };
+}
