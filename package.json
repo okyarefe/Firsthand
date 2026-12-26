@@ -1,0 +1,13 @@
+{
+  "name": "firsthand",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=web",
+    "lint": "npm run lint --workspace=web",
+    "build": "npm run build --workspace=web"
+  }
+}
