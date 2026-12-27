@@ -10,16 +10,67 @@ function formatTime(seconds: number) {
   return `${minutes}:${rest}`;
 }
 
+// Phones and some browsers don't have getDisplayMedia.
+const canRecordScreen =
+  typeof navigator.mediaDevices?.getDisplayMedia === 'function';
+
 export function Recorder() {
-  const { status, videoUrl, seconds, start, stop, reset } = useScreenRecorder();
-  const { microphones, selectedId, setSelectedId, load, failed } = useMicrophones();
+  const {
+    status,
+    videoUrl,
+    seconds,
+    screenFailed,
+    microphoneFailed,
+    start,
+    stop,
+    reset,
+  } = useScreenRecorder();
+  const {
+    microphones,
+    selectedId,
+    setSelectedId,
+    load,
+    refresh,
+    failed,
+    asking,
+  } = useMicrophones();
+
+  if (!canRecordScreen) {
+    return (
+      <SplitLayout
+        mint={<h1 className="text-title">Record your screen</h1>}
+        white={
+          <p>
+            Recording doesn't work here. Open this link in Chrome on a computer.
+          </p>
+        }
+      />
+    );
+  }
   if (status === 'idle') {
     return (
       <SplitLayout
         mint={<h1 className="text-title">Record your screen</h1>}
         white={
           <div className="flex flex-col items-start gap-6">
-            <Button onClick={() => start(selectedId)}>Start recording</Button>
+            <Button
+              disabled={asking}
+              onClick={() => start(selectedId, refresh)}
+            >
+              Start recording
+            </Button>
+            {screenFailed && (
+              <p>
+                We can't see your screen yet. Press Start recording and choose a
+                screen.
+              </p>
+            )}
+            {microphoneFailed && (
+              <p>
+                Your microphone isn't available. Choose another one, or record
+                without sound.
+              </p>
+            )}
             {microphones.length === 0 ? (
               <Button variant="secondary" onClick={load}>
                 Turn on microphone
@@ -32,6 +83,9 @@ export function Recorder() {
                   value={selectedId}
                   onChange={(event) => setSelectedId(event.target.value)}
                 >
+                  <NativeSelectOption value="">
+                    No microphone
+                  </NativeSelectOption>
                   {microphones.map((microphone) => (
                     <NativeSelectOption
                       key={microphone.deviceId}
@@ -45,7 +99,8 @@ export function Recorder() {
             )}
             {failed && (
               <p>
-                We can't use your microphone. You can still record without sound.
+                We can't use your microphone. You can still record without
+                sound.
               </p>
             )}
           </div>
