@@ -4,7 +4,9 @@ export function useMicrophones() {
   const [microphones, setMicrophones] = useState<MediaDeviceInfo[]>([]);
   const [selectedId, setSelectedId] = useState('');
   const [failed, setFailed] = useState(false);
+  const [asking, setAsking] = useState(false);
   async function load() {
+    setAsking(true);
     try {
       setFailed(false);
       // Chrome only shows the names after the user allows the microphone.
@@ -23,8 +25,20 @@ export function useMicrophones() {
       setSelectedId(first?.deviceId ?? '');
     } catch {
       setFailed(true);
+    } finally {
+      setAsking(false);
     }
   }
 
-  return { microphones, selectedId, setSelectedId, load, failed };
+  async function refresh() {
+    const devices = await navigator.mediaDevices.enumerateDevices();
+    const list = devices.filter(
+      (device) =>
+        device.kind === 'audioinput' && device.deviceId !== 'communications',
+    );
+    setMicrophones(list);
+    setSelectedId('');
+  }
+
+  return { microphones, selectedId, setSelectedId, load, refresh, failed, asking };
 }

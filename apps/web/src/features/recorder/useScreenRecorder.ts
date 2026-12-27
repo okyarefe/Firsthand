@@ -6,6 +6,8 @@ export function useScreenRecorder() {
   const [status, setStatus] = useState<Status>('idle');
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
   const [seconds, setSeconds] = useState(0);
+  const [screenFailed, setScreenFailed] = useState(false);
+  const [microphoneFailed, setMicrophoneFailed] = useState(false);
   const streamRef = useRef<MediaStream | null>(null);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
@@ -27,19 +29,34 @@ export function useScreenRecorder() {
     };
   }, [videoUrl]);
 
-  async function start(microphoneId: string) {
-    const stream = await navigator.mediaDevices.getDisplayMedia({
-      video: true,
-    });
+  async function start(microphoneId: string, refreshMicrophones: () => void) {
+    setScreenFailed(false);
+    setMicrophoneFailed(false);
+
+    let stream: MediaStream;
+    try {
+      stream = await navigator.mediaDevices.getDisplayMedia({ video: true });
+    } catch {
+      setScreenFailed(true);
+      return;
+    }
+
     streamRef.current = stream;
     stream.getVideoTracks()[0].onended = stop;
 
     if (microphoneId) {
-      const mic = await navigator.mediaDevices.getUserMedia({
-        audio: { deviceId: { exact: microphoneId } },
-      });
+      try {
+        const mic = await navigator.mediaDevices.getUserMedia({
+          audio: { deviceId: { exact: microphoneId } },
+        });
 
-      stream.addTrack(mic.getAudioTracks()[0]);
+        stream.addTrack(mic.getAudioTracks()[0]);
+      } catch {
+        stream.getTracks().forEach((track) => track.stop());
+        setMicrophoneFailed(true);
+        refreshMicrophones();
+        return;
+      }
     }
 
     const recorder = new MediaRecorder(stream);
@@ -79,5 +96,5 @@ export function useScreenRecorder() {
     setStatus('idle');
   }
 
-  return { status, videoUrl, seconds, start, stop, reset };
+  return { status, videoUrl, seconds, screenFailed, microphoneFailed, start, stop, reset };
 }
