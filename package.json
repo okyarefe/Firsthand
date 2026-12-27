@@ -7,7 +7,9 @@
   ],
   "scripts": {
     "dev": "npm run dev --workspace=web",
-    "lint": "npm run lint --workspace=web",
-    "build": "npm run build --workspace=web"
+    "dev:api": "npm run start:dev --workspace=api",
+    "lint": "npm run lint --workspaces",
+    "build": "npm run build --workspaces",
+    "test": "npm run test:e2e --workspace=api"
   }
 }

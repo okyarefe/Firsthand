@@ -17,7 +17,14 @@ React, TypeScript, NestJS, PostgreSQL, Redis, Cloudflare R2
 
 ## Run it
 
+You need Node 24 and Docker.
+
 ```bash
 npm install
+cp apps/api/.env.example apps/api/.env
+docker compose up -d
+npm run db:migrate --workspace=api
 npm run dev
 ```
+
+Start the API in a second terminal with `npm run dev:api`.

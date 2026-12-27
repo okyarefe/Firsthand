@@ -30,8 +30,10 @@ need the same code, move it to `shared`. Don't create empty folders in advance.
 ## Commands
 
 - `npm run dev`
+- `npm run dev:api`
 - `npm run lint`
 - `npm run build`
+- `npm test`: API tests, needs the database running
 
 Run lint and build before you say a task is done.
 
