@@ -11,6 +11,7 @@ export function useMicrophones() {
       setFailed(false);
       // Chrome only shows the names after the user allows the microphone.
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const chosenId = stream.getAudioTracks()[0].getSettings().deviceId;
       stream.getTracks().forEach((track) => track.stop());
 
       const devices = await navigator.mediaDevices.enumerateDevices();
@@ -19,7 +20,7 @@ export function useMicrophones() {
           device.kind === 'audioinput' && device.deviceId !== 'communications',
       );
       const first =
-        list.find((device) => device.deviceId === 'default') ?? list[0];
+        list.find((device) => device.deviceId === chosenId) ?? list[0];
 
       setMicrophones(list);
       setSelectedId(first?.deviceId ?? '');
