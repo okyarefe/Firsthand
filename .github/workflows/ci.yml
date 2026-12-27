@@ -21,3 +21,32 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run build
+
+  test:
+    name: API tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: firsthand
+          POSTGRES_PASSWORD: firsthand
+          POSTGRES_DB: firsthand
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://firsthand:firsthand@localhost:5432/firsthand
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run db:migrate --workspace=api
+      - run: npm test
