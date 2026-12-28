@@ -11,23 +11,23 @@ const buttonVariants = cva(
         outline:
           "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
         secondary:
-          "border-[1.5px] border-foreground bg-transparent text-foreground hover:bg-foreground/5",
+          "border-input bg-transparent text-foreground hover:bg-foreground/5",
         ghost:
           "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
       },
-      // Heights follow DESIGN.md: 52-60px, and never below 44px.
+      // Heights follow DESIGN.md: never below 44px on phones.
       size: {
-        default: "h-14 gap-2 px-8",
-        xs: "h-11 gap-1.5 px-4 text-sm",
-        sm: "h-11 gap-1.5 px-5 text-sm",
-        lg: "h-15 gap-2 px-10",
-        icon: "size-14",
-        "icon-xs": "size-11",
-        "icon-sm": "size-11",
-        "icon-lg": "size-15",
+        default: "h-10 gap-2 px-5 max-md:h-11",
+        xs: "h-8 gap-1.5 px-3 text-sm max-md:h-11",
+        sm: "h-9 gap-1.5 px-4 text-sm max-md:h-11",
+        lg: "h-13 gap-2 px-8 text-lg",
+        icon: "size-10 max-md:size-11",
+        "icon-xs": "size-8 max-md:size-11",
+        "icon-sm": "size-9 max-md:size-11",
+        "icon-lg": "size-13",
       },
     },
     defaultVariants: {

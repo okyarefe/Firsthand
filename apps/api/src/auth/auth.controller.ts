@@ -41,7 +41,7 @@ export class AuthController {
       if (!(error instanceof HttpException)) {
         this.logger.error('Login failed', error);
       }
-      return { url: `${this.config.getOrThrow('WEB_ORIGIN')}/?login=failed` };
+      return { url: `${this.config.getOrThrow('WEB_ORIGIN')}/login?failed` };
     }
   }
 

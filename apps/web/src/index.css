@@ -28,6 +28,28 @@
     U+2215, U+FEFF, U+FFFD;
 }
 
+@font-face {
+  font-family: "Figtree";
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("./shared/fonts/figtree-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Figtree";
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("./shared/fonts/figtree-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
 /* Our design values, from DESIGN.md. */
 @theme {
   /* Remove Tailwind's defaults, so only our own values can be used. */
@@ -42,30 +64,36 @@
   --color-white: #ffffff;
   --color-record: #d92d20;
 
-  --font-sans: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Figtree", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", var(--font-sans);
   --font-heading: var(--font-sans);
 
-  --text-title: clamp(36px, 4.6vw, 60px);
+  --text-title: clamp(30px, 3.4vw, 44px);
   --text-title--line-height: 1.06;
   --text-title--letter-spacing: -0.025em;
   --text-title--font-weight: 600;
 
-  --text-moment: clamp(44px, 6.4vw, 84px);
+  --text-moment: clamp(40px, 5vw, 64px);
   --text-moment--line-height: 1;
   --text-moment--font-weight: 600;
 
+  --text-heading: 24px;
+  --text-heading--line-height: 1.25;
+  --text-heading--letter-spacing: -0.02em;
+  --text-heading--font-weight: 600;
+
   /* Tailwind's own names, so shadcn components get our sizes too. */
-  --text-lg: 20px;
+  --text-lg: 17px;
   --text-lg--line-height: 1.45;
-  --text-base: 18px;
+  --text-base: 15px;
   --text-base--line-height: 1.5;
-  --text-sm: 16px;
+  --text-sm: 13px;
   --text-sm--line-height: 1.5;
-  --text-xs: 15px;
+  --text-xs: 12px;
   --text-xs--line-height: 1.5;
 
   --spacing: 4px;
-  --spacing-page: clamp(24px, 4vw, 56px);
+  --spacing-page: clamp(20px, 3vw, 40px);
 }
 
 /* The names shadcn components use, filled with our colours. */
@@ -89,6 +117,12 @@
   --input: var(--muted-foreground);
   --ring: var(--color-ink);
   --radius: 12px;
+  --sidebar: color-mix(in srgb, var(--color-mint-soft) 45%, var(--color-white));
+  --sidebar-foreground: var(--color-ink);
+  --sidebar-accent: var(--color-mint);
+  --sidebar-accent-foreground: var(--color-ink);
+  --sidebar-border: var(--color-line);
+  --sidebar-ring: var(--color-ink);
 }
 
 @theme inline {
@@ -110,6 +144,12 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
