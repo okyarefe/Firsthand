@@ -8,7 +8,6 @@ import {
 import { Injectable } from '@nestjs/common';
 import { UsersService } from '../users/users.service.js';
 
-// Every provider (Google, later GitHub) ends here with the same profile format.
 @Injectable()
 export class AccountResolver extends OidcAccountResolver {
   constructor(

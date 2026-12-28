@@ -3,38 +3,48 @@ import {
   Controller,
   Get,
   HttpCode,
+  HttpException,
+  Logger,
   Param,
   Post,
   Query,
   Redirect,
 } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 
 @Public()
 @Controller('auth')
 export class AuthController {
+  private readonly logger = new Logger(AuthController.name);
+
   constructor(
     private readonly oidcService: OidcService,
     private readonly signInService: SignInService,
+    private readonly config: ConfigService,
   ) {}
 
-  // Sends the browser to the provider's login page.
   @Get(':provider/login')
   @Redirect()
   login(@Param('provider') provider: string) {
     return this.oidcService.start(provider);
   }
 
-  // The provider sends the browser back here. Creates the session.
   @Get(':provider/callback')
   @Redirect()
-  callback(
+  async callback(
     @Param('provider') provider: string,
     @Query() query: Record<string, string>,
   ) {
-    return this.oidcService.finish(provider, query);
+    try {
+      return await this.oidcService.finish(provider, query);
+    } catch (error) {
+      if (!(error instanceof HttpException)) {
+        this.logger.error('Login failed', error);
+      }
+      return { url: `${this.config.getOrThrow('WEB_ORIGIN')}/?login=failed` };
+    }
   }
 
-  // Deletes the session and clears the cookie.
   @Post('logout')
   @HttpCode(204)
   async logout() {

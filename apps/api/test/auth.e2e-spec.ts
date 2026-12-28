@@ -167,12 +167,20 @@ describe('Login (e2e)', () => {
 
     const response = await request(app.getHttpServer())
       .get(`/auth/google/callback?code=test&state=${state}`)
-      .expect(400);
+      .expect(302)
+      .expect('Location', `${process.env.WEB_ORIGIN}/?login=failed`);
     await db.delete(oidcLogins).where(eq(oidcLogins.state, state));
 
     expect(response.headers['set-cookie'] ?? []).not.toContainEqual(
       expect.stringContaining('sid='),
     );
+  });
+
+  it('returns to the login page when the user cancels at Google', () => {
+    return request(app.getHttpServer())
+      .get('/auth/google/callback?error=access_denied&state=test')
+      .expect(302)
+      .expect('Location', `${process.env.WEB_ORIGIN}/?login=failed`);
   });
 
   // The library's own tests for the two repositories.

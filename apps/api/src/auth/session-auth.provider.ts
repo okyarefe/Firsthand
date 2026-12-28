@@ -17,7 +17,6 @@ export class SessionAuth extends SessionCookieProvider<User> {
     registry.registerProvider(this);
   }
 
-  // Runs after the library has found the session and checked its dates.
   validate(session: SessionRecord) {
     return this.usersService.findById(session.userId);
   }

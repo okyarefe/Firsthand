@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
 import { UsersModule } from '../users/users.module.js';
 import { AccountResolver } from './account.resolver.js';
 import { AuthController } from './auth.controller.js';
@@ -7,7 +8,7 @@ import { SessionAuth } from './session-auth.provider.js';
 import { SessionsRepository } from './sessions.repository.js';
 
 @Module({
-  imports: [UsersModule],
+  imports: [ConfigModule, UsersModule],
   controllers: [AuthController],
   providers: [
     AccountResolver,
