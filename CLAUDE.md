@@ -19,8 +19,15 @@ Some parts don't exist yet. Check the repo before you assume they do.
 
 Group code by feature, not by file type.
 
-- `apps/web/src/features/<feature>/`: components, hooks and API calls of one feature.
-  Features: `recorder`, `links`, `recordings`, `auth`
+- `apps/web/src/features/<feature>/`: everything that belongs to one feature.
+  Features: `recorder`, `requests` (customers, links and their videos), `auth`.
+  Never put files loose in the feature folder. Each file goes in one of these:
+  - `pages/`: one component per address in `App.tsx`
+  - `components/`: parts used by the pages
+  - `hooks/`: one hook per file
+  - `api/`: calls to our API
+  - `utils/`: small helper functions
+  - `types.ts`: types used by several files of the feature
 - `apps/web/src/shared/`: only things used by two or more features
 - `apps/api/src/<feature>/`: one NestJS module per feature
 

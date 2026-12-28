@@ -5,8 +5,9 @@ Guests use it once, so every screen must be clear in 3 seconds.
 Feel: friendly, calm, direct.
 
 ## Colours
-- mint      #BFE8C8  large areas that say what is happening, "New" tags
-- mint-soft #E3EFE6  thumbnail backgrounds
+- mint      #BFE8C8  large areas on guest pages that say what is happening, and the
+                     selected item in the side menu
+- mint-soft #E3EFE6  thumbnail backgrounds, and lighter for the side menu
 - ink       #17301F  text and main buttons
 - muted     #4C5F52  secondary text (class: `text-muted-foreground`, the shadcn name)
 - line      #D5DDD7  thin dividers
@@ -14,16 +15,24 @@ Feel: friendly, calm, direct.
 - record    #D92D20  ONLY the small dot while recording
 
 ## Type
-Font: Bricolage Grotesque, weights 400, 500, 600.
-- Page title: clamp(36px, 4.6vw, 60px), weight 600, line-height 1.06, letter-spacing -0.025em
-- Big moment ("Anna has it now"): clamp(44px, 6.4vw, 84px), weight 600, line-height 1
-- Lead text: 20px, line-height 1.45
-- Body: 18px
-- Small: 16px, never below 15px
+Figtree for all text. Bricolage Grotesque only for the logo and the big titles on guest
+pages (class: `font-display`).
+
+The owner's app is for reading lists, so its text is small and calm:
+- Page title: 24px, weight 600, line-height 1.25
+- Body, menu and section titles: 15px
+- Small: 13px. Tags: 12px, never smaller
+
+Guest pages have one message, so their titles are bigger:
+- Title: clamp(30px, 3.4vw, 44px), weight 600, line-height 1.06
+- Big moment ("Anna has it now"): clamp(40px, 5vw, 64px), weight 600, line-height 1
+- Lead text: 17px, line-height 1.45
+
+Form fields are 16px on phones, or iPhones zoom in on them.
 
 ## Spacing and shape
-- Steps of 4px. Page padding: clamp(24px, 4vw, 56px)
-- Buttons fully round, 52-60px high
+- Steps of 4px. Page padding: clamp(20px, 3vw, 40px)
+- Buttons fully round. 40px high in the app, 52px for the main button on guest pages
 - Thumbnails: 10-14px corners
 - 1px dividers between rows. No shadows, no cards.
 
@@ -31,7 +40,7 @@ Font: Bricolage Grotesque, weights 400, 500, 600.
 Use shadcn/ui, styled with the values above. Don't write our own version of something
 shadcn has. Layouts like SplitLayout are ours.
 - Button primary: ink background, white text. Only one per screen.
-- Button secondary: transparent, 1.5px ink border.
+- Button secondary: transparent, 1px border.
 - SplitLayout: mint side (what is happening) and white side (what to do).
   Two equal columns, stacked on phones with mint on top.
 
@@ -42,8 +51,8 @@ shadcn has. Layouts like SplitLayout are ours.
    White: Anna's question, what is shared, microphone, "Stop and send", "Start over".
 3. Sent. Mint: "Anna has it now", "You can close this tab."
    White: video preview, "Record another", link to delete it.
-4. Recordings list. Mint header: "2 new recordings", "Ask someone to show you".
-   White: rows with thumbnail, question, person, date, length, New or Watched.
+4. The owner's app. Side menu: "Request a video", Home, All requests, Customers, and the
+   user's name with Settings and Log out. Home: new videos first, then who we wait for.
 
 ## Text
 Short and human. Use the person's name. Say what happens next.
@@ -54,4 +63,4 @@ Gradients, emojis, shadows, icon cards, marketing text, extra colours.
 
 ## Accessibility
 Real buttons and links, visible keyboard focus, text contrast at least 4.5:1,
-touch targets at least 44px.
+touch targets at least 44px on phones.
