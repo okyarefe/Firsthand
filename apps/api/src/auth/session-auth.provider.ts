@@ -1,14 +1,14 @@
-import { Injectable } from '@nestjs/common';
 import {
   AuthenticationRegistry,
-  JwtBearerProvider,
-  type JwtClaims,
+  SessionCookieProvider,
+  type SessionRecord,
 } from '@nestjs/authentication';
+import { Injectable } from '@nestjs/common';
 import type { User } from '../db/schema.js';
 import { UsersService } from '../users/users.service.js';
 
 @Injectable()
-export class JwtAuth extends JwtBearerProvider<User> {
+export class SessionAuth extends SessionCookieProvider<User> {
   constructor(
     private readonly usersService: UsersService,
     registry: AuthenticationRegistry,
@@ -17,7 +17,8 @@ export class JwtAuth extends JwtBearerProvider<User> {
     registry.registerProvider(this);
   }
 
-  validate({ sub }: JwtClaims) {
-    return sub ? this.usersService.findById(sub) : null;
+  // Runs after the library has found the session and checked its dates.
+  validate(session: SessionRecord) {
+    return this.usersService.findById(session.userId);
   }
 }

@@ -1,4 +1,4 @@
-import { AuthenticationModule } from '@nestjs/authentication';
+import { AuthenticationModule, google } from '@nestjs/authentication';
 import { Module, StandardSchemaValidationPipe } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { APP_PIPE } from '@nestjs/core';
@@ -22,11 +22,20 @@ import { HealthModule } from './health/health.module.js';
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
-        accessToken: {
-          key: config.getOrThrow<string>('JWT_SECRET'),
-          issuer: 'firsthand-api',
-          audience: 'firsthand-web',
-          ttl: '15m',
+        session: {
+          idleTtl: '7d',
+          absoluteTtl: '30d',
+          trustedOrigins: [config.getOrThrow<string>('WEB_ORIGIN')],
+        },
+        oidc: {
+          callbackUrl: `${config.getOrThrow<string>('API_URL')}/auth/:provider/callback`,
+          redirectAfterLogin: config.getOrThrow<string>('WEB_ORIGIN'),
+          providers: {
+            google: google({
+              clientId: config.getOrThrow<string>('GOOGLE_CLIENT_ID'),
+              clientSecret: config.getOrThrow<string>('GOOGLE_CLIENT_SECRET'),
+            }),
+          },
         },
       }),
     }),

@@ -1,0 +1,62 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "674bc404-08fc-4d6e-94cf-ba6aa6478fbd",
+  "prevIds": [
+    "efa66ecb-16f5-4417-8b4b-e2dad918b01a"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_unique",
+      "statementTarget": [
+        "table",
+        "public",
+        "users"
+      ],
+      "writes": [
+        "s|uq|public.users.users_google_id_key",
+        "n|uq|public.users.users_google_id_key",
+        "e|uq|public.users.users_google_id_key",
+        "n|con|public.users.users_google_id_key",
+        "n|rel|public.users_google_id_key"
+      ],
+      "reads": [
+        "n|tbl|public.users",
+        "n|sch|public",
+        "e|col|public.users.google_id"
+      ],
+      "sharedWrites": [
+        "e|uniqueness|public.users.google_id"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "users",
+        "google_id"
+      ],
+      "writes": [
+        "s|col|public.users.google_id",
+        "n|col|public.users.google_id",
+        "e|col|public.users.google_id"
+      ],
+      "reads": [
+        "n|tbl|public.users",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"users\",\"google_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "uniques\u0000[\"public\",\"users\",\"users_google_id_key\"]"
+    }
+  ]
+}

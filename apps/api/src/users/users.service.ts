@@ -1,27 +1,15 @@
 import { Injectable } from '@nestjs/common';
-import { InjectDrizzle } from '@nestjs/drizzle';
-import { eq } from 'drizzle-orm';
-import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
-import { type User, users } from '../db/schema.js';
+import { type ExternalAccount, UsersRepository } from './users.repository.js';
 
 @Injectable()
 export class UsersService {
-  constructor(@InjectDrizzle() private readonly db: NodePgDatabase) {}
+  constructor(private readonly usersRepository: UsersRepository) {}
 
-  async findById(id: string) {
-    const [user] = await this.db.select().from(users).where(eq(users.id, id));
-    return user ?? null;
+  findById(id: string) {
+    return this.usersRepository.findById(id);
   }
 
-  async findOrCreate(account: Pick<User, 'googleId' | 'email' | 'name'>) {
-    const [user] = await this.db
-      .insert(users)
-      .values(account)
-      .onConflictDoUpdate({
-        target: users.googleId,
-        set: { email: account.email, name: account.name },
-      })
-      .returning();
-    return user;
+  findOrCreate(account: ExternalAccount) {
+    return this.usersRepository.upsertByProvider(account);
   }
 }
