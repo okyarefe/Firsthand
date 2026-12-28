@@ -1,8 +1,8 @@
 import { SplitLayout } from '@/shared/SplitLayout';
 import { Button } from '@/shared/ui/button';
 import { NativeSelect, NativeSelectOption } from '@/shared/ui/native-select';
-import { useMicrophones } from './useMicrophones';
-import { useScreenRecorder } from './useScreenRecorder';
+import { useMicrophones } from '../hooks/useMicrophones';
+import { useScreenRecorder } from '../hooks/useScreenRecorder';
 
 function formatTime(seconds: number) {
   const minutes = Math.floor(seconds / 60);
@@ -38,7 +38,7 @@ export function Recorder() {
   if (!canRecordScreen) {
     return (
       <SplitLayout
-        mint={<h1 className="text-title">Record your screen</h1>}
+        mint={<h1 className="font-display text-title">Record your screen</h1>}
         white={
           <p>
             Recording doesn't work here. Open this link in Chrome on a computer.
@@ -50,10 +50,11 @@ export function Recorder() {
   if (status === 'idle') {
     return (
       <SplitLayout
-        mint={<h1 className="text-title">Record your screen</h1>}
+        mint={<h1 className="font-display text-title">Record your screen</h1>}
         white={
           <div className="flex flex-col items-start gap-6">
             <Button
+              size="lg"
               disabled={asking}
               onClick={() => start(selectedId, refresh)}
             >
@@ -116,19 +117,19 @@ export function Recorder() {
           <div className="flex flex-col gap-6">
             <div className="flex items-center gap-4">
               <span className="size-4 rounded-full bg-record" />
-              <h1 className="text-title">Recording</h1>
+              <h1 className="font-display text-title">Recording</h1>
             </div>
-            <p className="text-moment tabular-nums">{formatTime(seconds)}</p>
+            <p className="font-display text-moment tabular-nums">{formatTime(seconds)}</p>
           </div>
         }
-        white={<Button onClick={stop}>Stop</Button>}
+        white={<Button size="lg" onClick={stop}>Stop</Button>}
       />
     );
   }
 
   return (
     <SplitLayout
-      mint={<h1 className="text-title">Your recording is ready</h1>}
+      mint={<h1 className="font-display text-title">Your recording is ready</h1>}
       white={
         <div className="flex flex-col items-start gap-6">
           <video
@@ -136,7 +137,7 @@ export function Recorder() {
             controls
             className="w-full rounded-lg"
           />
-          <Button onClick={reset}>Record another</Button>
+          <Button size="lg" onClick={reset}>Record another</Button>
         </div>
       }
     />
