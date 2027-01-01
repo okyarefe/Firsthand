@@ -33,12 +33,15 @@ export function HomePage() {
 
   const newVideos = requests
     .flatMap((request) =>
-      request.videos
-        .filter((video) => !video.watched)
-        .map((video) => ({ request, video })),
+      request.questions.flatMap((question) =>
+        question.recordings
+          .filter((recording) => !recording.watchedAt)
+          .map((recording) => ({ request, question, recording })),
+      ),
     )
     .sort(
-      (a, b) => b.video.receivedAt.getTime() - a.video.receivedAt.getTime(),
+      (a, b) =>
+        b.recording.uploadedAt.getTime() - a.recording.uploadedAt.getTime(),
     );
   const waiting = requests.filter(isWaiting);
 

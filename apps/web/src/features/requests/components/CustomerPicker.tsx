@@ -14,6 +14,11 @@ import type { Customer } from '../types';
 const ADD_NEW = 'add-new';
 type Option = Customer | typeof ADD_NEW;
 
+function isSameOption(a: Option, b: Option) {
+  if (a === ADD_NEW || b === ADD_NEW) return a === b;
+  return a.id === b.id;
+}
+
 type CustomerPickerProps = {
   id: string;
   value: Customer | null;
@@ -41,6 +46,7 @@ export function CustomerPicker({
     <Combobox<Option>
       items={options}
       value={value}
+      isItemEqualToValue={isSameOption}
       onValueChange={handleChange}
       onInputValueChange={setText}
       itemToStringLabel={(option) =>

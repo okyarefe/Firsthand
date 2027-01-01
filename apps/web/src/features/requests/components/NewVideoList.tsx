@@ -1,22 +1,24 @@
 import { PlayIcon } from 'lucide-react';
 import { Link } from 'react-router';
 import { getCustomerLabel } from '../utils/customers';
-import type { Request, Video } from '../types';
+import type { Question, Recording, Request } from '../types';
 import { formatDay } from '../utils/formatDay';
+import { formatLength } from '../utils/formatLength';
 
 export type NewVideo = {
   request: Request;
-  video: Video;
+  question: Question;
+  recording: Recording;
 };
 
 export function NewVideoList({ newVideos }: { newVideos: NewVideo[] }) {
   return (
     <ul className="border-t">
-      {newVideos.map(({ request, video }) => (
-        <li key={video.id} className="border-b">
+      {newVideos.map(({ request, question, recording }) => (
+        <li key={recording.id} className="border-b">
           <Link
             to={`/requests/${request.id}`}
-            state={{ openVideo: video.id }}
+            state={{ openVideo: recording.id }}
             className="group flex items-center gap-4 py-3"
           >
             <span className="flex h-14 w-24 shrink-0 items-center justify-center rounded-lg bg-mint-soft">
@@ -26,9 +28,10 @@ export function NewVideoList({ newVideos }: { newVideos: NewVideo[] }) {
               <span className="font-semibold group-hover:underline">
                 {getCustomerLabel(request.customer)}
               </span>
-              <span>{request.question}</span>
+              <span>{question.text}</span>
               <span className="text-sm text-muted-foreground">
-                {video.length}, sent {formatDay(video.receivedAt)}
+                {formatLength(recording.length)}, sent{' '}
+                {formatDay(recording.uploadedAt)}
               </span>
             </span>
           </Link>

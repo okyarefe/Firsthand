@@ -3,7 +3,12 @@ import { Link } from 'react-router';
 import { Badge } from '@/shared/ui/badge';
 import { getCustomerLabel } from '../utils/customers';
 import type { Request } from '../types';
-import { countNewVideos, lastActivity } from '../utils/requests';
+import {
+  countNewVideos,
+  getRecordings,
+  getTitle,
+  lastActivity,
+} from '../utils/requests';
 import { formatDay } from '../utils/formatDay';
 
 type RequestListProps = {
@@ -16,7 +21,7 @@ function RequestImage({ request }: { request: Request }) {
   const boxClass =
     'flex h-14 w-24 shrink-0 items-center justify-center rounded-lg';
 
-  if (request.videos.length > 0) {
+  if (getRecordings(request).length > 0) {
     return (
       <span className={`${boxClass} bg-mint-soft`}>
         <PlayIcon className="size-4" aria-hidden="true" />
@@ -24,7 +29,7 @@ function RequestImage({ request }: { request: Request }) {
     );
   }
 
-  const Icon = request.active ? ClockIcon : Link2OffIcon;
+  const Icon = request.turnedOffAt ? Link2OffIcon : ClockIcon;
   return (
     <span className={`${boxClass} border border-dashed border-input`}>
       <Icon className="size-4 text-muted-foreground" aria-hidden="true" />
@@ -34,9 +39,9 @@ function RequestImage({ request }: { request: Request }) {
 
 function getNote(request: Request) {
   const day = formatDay(lastActivity(request));
-  if (request.videos.length === 0) return `Created ${day}`;
-  const amount =
-    request.videos.length === 1 ? '1 video' : `${request.videos.length} videos`;
+  const videos = getRecordings(request).length;
+  if (videos === 0) return `Created ${day}`;
+  const amount = videos === 1 ? '1 video' : `${videos} videos`;
   return `${amount}, last one ${day}`;
 }
 
@@ -66,16 +71,18 @@ export function RequestList({
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="flex flex-wrap items-center gap-x-3">
                   <span className="font-semibold group-hover:underline">
-                    {showCustomer ? getCustomerLabel(request.customer) : request.question}
+                    {showCustomer
+                      ? getCustomerLabel(request.customer)
+                      : getTitle(request)}
                   </span>
                   {countNewVideos(request) > 0 && (
                     <Badge>New</Badge>
                   )}
                 </span>
-                {showCustomer && <span>{request.question}</span>}
+                {showCustomer && <span>{getTitle(request)}</span>}
                 <span className="text-sm text-muted-foreground">
                   {getNote(request)}
-                  {!request.active && ' · Link is off'}
+                  {request.turnedOffAt && ' · Link is off'}
                 </span>
               </span>
             </Link>

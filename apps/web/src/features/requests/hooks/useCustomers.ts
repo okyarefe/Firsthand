@@ -1,5 +1,6 @@
-import { useData } from './useData';
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { customersQuery } from '../api/queries';
 
 export function useCustomers() {
-  return useData().customers;
+  return useSuspenseQuery(customersQuery).data;
 }
