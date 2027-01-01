@@ -52,7 +52,8 @@ Run lint and build before you say a task is done.
 - Before signing a URL: for a guest, check that the link is valid. For an owner, check
   that the recording belongs to them
 - The server chooses the file name in R2, never the browser
-- Link codes are long and random. Store only their hash
+- Link codes are long and random. Store their hash, and an encrypted copy so the owner can
+  copy the link again. Never store the code itself
 - Every background job must be safe to run twice
 - Never commit secrets. Add new variables to `.env.example`
 

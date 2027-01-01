@@ -1,0 +1,55 @@
+# For the REST Client extension in VS Code. Log in to the web app, copy the value of the
+# __Host-sid cookie, and save it in apps/api/.env as SESSION_COOKIE.
+@url = http://localhost:3000
+@cookie = __Host-sid={{$dotenv SESSION_COOKIE}}
+
+### Not logged in: 401
+GET {{url}}/customers
+
+### Add Jack
+POST {{url}}/customers
+Cookie: {{cookie}}
+Content-Type: application/json
+
+{
+  "name": "Jack",
+  "company": "Acme"
+}
+
+### My customers (send this first, the next one uses the first customer's id)
+# @name customers
+GET {{url}}/customers
+Cookie: {{cookie}}
+
+### Create a request for my first customer
+POST {{url}}/requests
+Cookie: {{cookie}}
+Content-Type: application/json
+
+{
+  "customerId": "{{customers.response.body.$[0].id}}",
+  "question": "Please show me the button"
+}
+
+### My requests (send this first, the next two use the newest request's id)
+# @name requests
+GET {{url}}/requests
+Cookie: {{cookie}}
+
+### Turn my newest request off
+PATCH {{url}}/requests/{{requests.response.body.$[0].id}}
+Cookie: {{cookie}}
+Content-Type: application/json
+
+{
+  "active": false
+}
+
+### Turn my newest request on
+PATCH {{url}}/requests/{{requests.response.body.$[0].id}}
+Cookie: {{cookie}}
+Content-Type: application/json
+
+{
+  "active": true
+}
