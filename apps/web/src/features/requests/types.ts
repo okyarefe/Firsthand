@@ -4,27 +4,33 @@ export type CustomerDetails = {
   email: string;
 };
 
-export type Customer = CustomerDetails & {
+export type Customer = {
   id: string;
+  name: string;
+  company: string | null;
+  email: string | null;
   createdAt: Date;
 };
 
-export type Video = {
+export type Recording = {
   id: string;
-  length: string;
-  receivedAt: Date;
-  watched: boolean;
+  length: number | null;
+  uploadedAt: Date;
+  watchedAt: Date | null;
+};
+
+export type Question = {
+  id: string;
+  text: string;
+  createdAt: Date;
+  recordings: Recording[];
 };
 
 export type Request = {
   id: string;
-  customer: Customer;
-  question: string;
+  customer: Pick<Customer, 'id' | 'name' | 'company'>;
   link: string;
+  turnedOffAt: Date | null;
   createdAt: Date;
-  active: boolean;
-  videos: Video[];
+  questions: Question[];
 };
-
-// How a request is stored: it only points to its customer.
-export type SavedRequest = Omit<Request, 'customer'> & { customerId: string };

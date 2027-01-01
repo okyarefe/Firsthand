@@ -1,21 +1,17 @@
 import { PlayIcon } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Badge } from '@/shared/ui/badge';
-import type { Video } from '../types';
+import type { Recording } from '../types';
 import { formatDay } from '../utils/formatDay';
+import { formatLength } from '../utils/formatLength';
 
 type VideoRowProps = {
-  video: Video;
+  recording: Recording;
   startOpen: boolean;
-  onWatch: () => void;
 };
 
-export function VideoRow({ video, startOpen, onWatch }: VideoRowProps) {
+export function VideoRow({ recording, startOpen }: VideoRowProps) {
   const [open, setOpen] = useState(startOpen);
-
-  useEffect(() => {
-    if (open && !video.watched) onWatch();
-  }, [open, video.watched, onWatch]);
 
   return (
     <li className="flex flex-col gap-4 border-b py-3">
@@ -30,13 +26,13 @@ export function VideoRow({ video, startOpen, onWatch }: VideoRowProps) {
         </span>
         <span className="flex flex-col items-start gap-0">
           <span className="font-medium group-hover:underline">
-            Video from {formatDay(video.receivedAt)}
+            Video from {formatDay(recording.uploadedAt)}
           </span>
-          <span className="text-sm text-muted-foreground">{video.length}</span>
+          <span className="text-sm text-muted-foreground">
+            {formatLength(recording.length)}
+          </span>
         </span>
-        {!video.watched && (
-          <Badge>New</Badge>
-        )}
+        {!recording.watchedAt && <Badge>New</Badge>}
       </button>
       {open && (
         <div className="flex aspect-video w-full max-w-3xl items-center justify-center rounded-lg bg-mint-soft p-6 text-center">

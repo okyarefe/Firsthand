@@ -10,7 +10,7 @@ import {
 } from '@/shared/ui/dialog';
 import { Input } from '@/shared/ui/input';
 import { Label } from '@/shared/ui/label';
-import { createCustomer } from '../api/requests.api';
+import { useCreateCustomer } from '../hooks/useCreateCustomer';
 import type { Customer } from '../types';
 
 type AddCustomerFormProps = {
@@ -28,18 +28,20 @@ function Optional() {
 }
 
 function AddCustomerForm({ startName, onSaved }: AddCustomerFormProps) {
+  const createCustomer = useCreateCustomer();
   const [name, setName] = useState(startName);
   const [company, setCompany] = useState('');
   const [email, setEmail] = useState('');
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
-    onSaved(
-      createCustomer({
+    createCustomer.mutate(
+      {
         name: name.trim(),
         company: company.trim(),
         email: email.trim(),
-      }),
+      },
+      { onSuccess: (customer) => onSaved(customer) },
     );
   }
 
@@ -81,12 +83,20 @@ function AddCustomerForm({ startName, onSaved }: AddCustomerFormProps) {
           onChange={(event) => setEmail(event.target.value)}
         />
       </div>
+      {createCustomer.isError && (
+        <p role="alert" className="text-sm">
+          We couldn't save this customer. Try again.
+        </p>
+      )}
       <div className="flex flex-wrap justify-end gap-3 pt-1">
         <DialogClose render={<Button variant="secondary" />}>
           Cancel
         </DialogClose>
-        <Button type="submit" disabled={!name.trim()}>
-          Save customer
+        <Button
+          type="submit"
+          disabled={!name.trim() || createCustomer.isPending}
+        >
+          {createCustomer.isPending ? 'Saving...' : 'Save customer'}
         </Button>
       </div>
     </form>

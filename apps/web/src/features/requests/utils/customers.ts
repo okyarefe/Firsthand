@@ -9,11 +9,14 @@ export type CustomerSummary = {
   lastActivity: number;
 };
 
-export function customerPath(customer: Customer) {
+export function customerPath(customer: Pick<Customer, 'id'>) {
   return `/customers/${customer.id}`;
 }
 
-export function getCustomerLabel({ name, company }: Customer) {
+export function getCustomerLabel({
+  name,
+  company,
+}: Pick<Customer, 'name' | 'company'>) {
   return company ? `${name}, ${company}` : name;
 }
 
@@ -64,7 +67,7 @@ function simplify(text: string) {
 }
 
 export function matchesSearch(customer: Customer, search: string) {
-  const text = simplify(`${getCustomerLabel(customer)} ${customer.email}`);
+  const text = simplify(`${getCustomerLabel(customer)} ${customer.email ?? ''}`);
   return simplify(search)
     .split(/\s+/)
     .every((word) => text.includes(word));

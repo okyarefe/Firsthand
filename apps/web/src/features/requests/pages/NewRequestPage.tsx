@@ -6,12 +6,14 @@ import { Textarea } from '@/shared/ui/textarea';
 import { AddCustomerDialog } from '../components/AddCustomerDialog';
 import { CopyLink } from '../components/CopyLink';
 import { CustomerPicker } from '../components/CustomerPicker';
-import { createRequest } from '../api/requests.api';
+import { useCreateRequest } from '../hooks/useCreateRequest';
 import { useCustomers } from '../hooks/useCustomers';
-import type { Customer, Request } from '../types';
+import type { Customer } from '../types';
 
 export function NewRequestPage() {
   const customers = useCustomers();
+  const createRequest = useCreateRequest();
+  const created = createRequest.data;
   const [searchParams] = useSearchParams();
   const [customer, setCustomer] = useState<Customer | null>(
     () =>
@@ -21,12 +23,14 @@ export function NewRequestPage() {
   const [question, setQuestion] = useState('');
   const [adding, setAdding] = useState(false);
   const [newName, setNewName] = useState('');
-  const [created, setCreated] = useState<Request | null>(null);
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
     if (!customer) return;
-    setCreated(createRequest(customer, question.trim()));
+    createRequest.mutate({
+      customerId: customer.id,
+      question: question.trim(),
+    });
   }
 
   function openAddCustomer(name: string) {
@@ -105,9 +109,17 @@ export function NewRequestPage() {
             They see this when they open the link.
           </p>
         </div>
+        {createRequest.isError && (
+          <p role="alert" className="text-sm">
+            We couldn't create the link. Try again.
+          </p>
+        )}
         <div className="flex flex-wrap items-center gap-6">
-          <Button type="submit" disabled={!customer || !question.trim()}>
-            Create link
+          <Button
+            type="submit"
+            disabled={!customer || !question.trim() || createRequest.isPending}
+          >
+            {createRequest.isPending ? 'Creating...' : 'Create link'}
           </Button>
           <Link
             to="/requests"

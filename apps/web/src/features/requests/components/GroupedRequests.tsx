@@ -12,7 +12,9 @@ export function GroupedRequests({
   showCustomer,
 }: GroupedRequestsProps) {
   const toWatch = requests.filter((request) => countNewVideos(request) > 0);
-  const waiting = requests.filter(isWaiting);
+  const waiting = requests.filter(
+    (request) => isWaiting(request) && !toWatch.includes(request),
+  );
   const done = requests.filter(
     (request) => !toWatch.includes(request) && !waiting.includes(request),
   );
